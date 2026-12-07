@@ -1,0 +1,4 @@
+brute_verify
+descartes_search_v2
+*.o
+__pycache__/

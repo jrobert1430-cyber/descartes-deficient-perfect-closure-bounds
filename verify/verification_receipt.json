@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "repository": "https://github.com/jrobert1430-cyber/descartes-deficient-perfect-closure-bounds",
+  "status": "PASS",
+  "verified_utc": "2026-12-07T23:09:40Z",
+  "checks": {
+    "descartes_example_198585576189": "PASS",
+    "z3_and_sympy_closure_theorem": "PASS (9/9 Z3 UNSAT goals + u128 overflow safety <= 1.47e34 << 3.40e38)",
+    "unconditional_non_cubefree_fraction_bounds": "PASS (gcd(m,15)=1 => m > 1.18e36; gcd(m,105)=1 => m > 1.229e72)",
+    "unbounded_core_closures": "PASS (4 Descartes 3-prime sub-cores + 125 non-cube-free cores)",
+    "cpp20_cross_validation": "PASS (brute_verify s<=500k + descartes_search_v2 m<=10^24)",
+    "full_cpp20_exhaustive_bounds": {
+      "descartes_m_gt": "10^32 (1,598,614,798 nodes, 1,010,068,440 completions, 147.36s)",
+      "odd_deficient_perfect_m_gt": "10^30 (2,312,101,626 nodes, 1,376,752,854 completions, 216.45s)"
+    }
+  }
+}

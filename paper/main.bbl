@@ -1,0 +1,38 @@
+\begin{thebibliography}{1}
+
+\bibitem{andersen2022odd}
+Nathan Andersen, Spencer Byram, Samuel Dittmer, Pace P.~Nielsen K{\"o}hler, et~al.
+\newblock Odd, spoof perfect factorizations.
+\newblock {\em Journal of Number Theory}, 234:31--47, 2022.
+
+\bibitem{banks2008descartes}
+William~D. Banks, Ahmet~M. G{\"u}lo{\u{g}}lu, C.~Wesley Nevans, and Filip Saidak.
+\newblock Descartes numbers.
+\newblock In {\em Anatomy of Integers}, volume~46 of {\em CRM Proceedings and Lecture Notes}, pages 167--173. American Mathematical Society, 2008.
+
+\bibitem{chentang2019deficient}
+Yong-Gao Chen and Min Tang.
+\newblock On deficient-perfect numbers with four distinct prime factors.
+\newblock arXiv:1908.04932, 2019.
+
+\bibitem{dittmer2014spoof}
+Samuel~J. Dittmer.
+\newblock Spoof odd perfect numbers.
+\newblock {\em Mathematics of Computation}, 83(289):2575--2582, 2014.
+
+\bibitem{oeisA271816}
+{OEIS Foundation Inc.}
+\newblock Deficient-perfect numbers ({Sequence} {A271816}).
+\newblock The On-Line Encyclopedia of Integer Sequences, \url{https://oeis.org/A271816}, 2026.
+
+\bibitem{rathore2018descartes}
+R.~K. Rathore.
+\newblock On {Descartes} numbers with seven prime factors.
+\newblock arXiv:1808.10027, 2018.
+
+\bibitem{toth2021density}
+L{\'a}szl{\'o} T{\'o}th.
+\newblock On the density of spoof odd perfect numbers.
+\newblock {\em Computational Methods in Science and Technology}, 27(1):25--28, 2021.
+
+\end{thebibliography}

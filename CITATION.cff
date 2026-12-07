@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+title: "An Exact Finite-Completion Closure Theorem and New Lower Bounds for Descartes Numbers (m > 10^32) and Odd Deficient-Perfect Numbers (m > 10^30)"
+message: "If you use this manuscript, exact C++20 search code, or Z3/SymPy verification suite, please cite it as below."
+type: software
+version: "1.0.0"
+date-released: "2026-12-07"
+license:
+  - Apache-2.0
+  - CC-BY-4.0
+authors:
+  - given-names: Josh
+    family-names: Roberts
+repository-code: "https://github.com/jrobert1430-cyber/descartes-deficient-perfect-closure-bounds"
+keywords:
+  - "Descartes numbers"
+  - "spoof odd perfect numbers"
+  - "deficient-perfect numbers"
+  - "sum of divisors"
+  - "exact verification"
+abstract: "Exact Finite-Completion Closure Theorem (Z3/SymPy verified) and overflow-free unsigned __int128 C++20 certification pushing lower bounds without cube-freeness to m > 10^32 (n > 9e32) for Descartes numbers and m > 10^30 for odd deficient-perfect numbers, plus unbounded core closures and unconditional gcd(m, 15)=1 bounds."

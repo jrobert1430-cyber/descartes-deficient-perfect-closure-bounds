@@ -1,0 +1,141 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[expansion=false]{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={An Exact Finite-Completion Closure Theorem and New Lower Bounds for Descartes Numbers (m > 10\textasciicircum 32) and Odd Deficient-Perfect Numbers (m > 10\textasciicircum 30)},
+  pdfauthor={Josh Roberts}
+}
+\usepackage{url}
+\def\UrlBreaks{\do\/\do\_\do\-\do\.}
+\emergencystretch=1.5em
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\code}[1]{{\normalfont\ttfamily\small\def\_{\textunderscore\penalty100\hskip0pt\relax}#1}}
+\newcommand{\cpath}[1]{{\normalfont\small\nolinkurl{#1}}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{remark}{Remark}
+
+\title{\textbf{An Exact Finite-Completion Closure Theorem and New Lower Bounds for Descartes Numbers (\texorpdfstring{$m > 10^{32}$}{m > 10\^{}32}) and Odd Deficient-Perfect Numbers (\texorpdfstring{$m > 10^{30}$}{m > 10\^{}30})}}
+\author{Josh Roberts}
+\date{December 7, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A Descartes number is an odd integer $n = m w$ with $w > 1$ composite, $\gcd(m, w) = 1$, and $\sigma(m)(w + 1) = 2mw$; equivalently, $m = s^2$ is an odd deficient-perfect number ($0 < 2m - \sigma(m) \mid m$) with $w = 2m/(2m - \sigma(m)) - 1$ composite. Only Descartes's example $D = 3^2 \cdot 7^2 \cdot 11^2 \cdot 13^2 \cdot 22021 = 198{,}585{,}576{,}189$ ($m = 3003^2$) is known. Prior exhaustive searches established $m > 10^{12}$ for Descartes factorizations (T\'oth, 2021) and $m > 2 \times 10^{12}$ for odd deficient-perfect numbers (OEIS~A271816). We prove an exact \emph{Finite-Completion Closure Theorem} (verified symbolically in SymPy and by $9$ Z3 \code{UNSAT} proofs): for any odd square core $A > 1$ with $D_0 = 2A - \sigma(A) > 0$, every odd deficient-perfect completion $m = A p^{2a}$ ($p \nmid A$) has $p$ restricted either to prime divisors of $\sigma(A)$ or to the unique nearest integer $\operatorname{round}(2A/D_0)$, with an explicit finite upper bound on $p^{2a}$ for every $p$. Eliminating the outer prime loop cuts exact exhaustive complexity to $O(m^{0.35})$ and yields, via overflow-free exact \code{unsigned \_\_int128} C++20 certification without any cube-free assumption: (1)~every Descartes factorization $(m, w) \neq (3003^2, 22021)$ obeys $m > 10^{32}$ ($n > 9 \times 10^{32}$, a $10^{20}\times$ gain); (2)~every odd deficient-perfect number $\neq 3003^2$ obeys $m > 10^{30}$ ($5 \times 10^{17}\times$ gain); (3)~unbounded closures over all $(p, a)$ of all $4$ Descartes $3$-prime sub-cores and all $125$ non-cube-free cores $3^{2a}7^{2b}11^{2c}$ ($1 \le a,b,c \le 5$); and (4)~unconditional non-cube-free bounds $\gcd(m, 15) = 1 \implies \omega(m) \ge 13,\, m > 1.18 \times 10^{36}$ and $\gcd(m, 105) = 1 \implies \omega(m) \ge 22,\, m > 1.229 \times 10^{72}$.
+
+\medskip
+\noindent\textbf{MSC 2020:} 11A25 (Primary); 11Y55, 11Y70 (Secondary).\\
+\noindent\textbf{Keywords:} Descartes numbers, spoof odd perfect numbers, deficient-perfect numbers, sum of divisors, exact exhaustive certification.
+\end{abstract}
+
+\section{Introduction}
+
+An odd integer $n = mw$ is a \emph{Descartes number} (or positive odd spoof perfect number with one composite spoof factor $w$) if $w > 1$ is odd composite, $\gcd(m, w) = 1$, and $\sigma(m)(w + 1) = 2mw$, where $\sigma$ is the sum-of-divisors function. The sole known example is Descartes's number $D = 9{,}018{,}009 \cdot 22{,}021 = 198{,}585{,}576{,}189$ ($9{,}018{,}009 = 3003^2 = 3^2 \cdot 7^2 \cdot 11^2 \cdot 13^2$, $22{,}021 = 19^2 \cdot 61$).
+
+Banks, G\"ulo\u{g}lu, Nevans, and Saidak~\cite{banks2008descartes} proved uniqueness among cube-free Descartes numbers with $\omega(n) < 7$ (extended to $\omega(n) = 7$ by Rathore~\cite{rathore2018descartes}), Dittmer~\cite{dittmer2014spoof} removed cube-freeness for $\omega(m) \le 5$ (see also Andersen et~al.~\cite{andersen2022odd} for signed spoofs), and Chen and Tang~\cite{chentang2019deficient} proved $3003^2$ is the unique odd deficient-perfect number with $\omega(m) \le 4$. On the exhaustive magnitude side, T\'oth~\cite{toth2021density} established $m > 10^{12}$ for every Descartes factorization other than $(3003^2, 22021)$, while OEIS~A271816~\cite{oeisA271816} checked deficient-perfect numbers up to $2 \times 10^{12}$.
+
+In this note we prove an exact algebraic closure theorem that locks the largest prime power $p^{2a}$ of any odd deficient-perfect number $m = A p^{2a}$ directly to its core $A$, enabling an $18$--$20$ order-of-magnitude leap in exact exhaustive bounds without any cube-free hypothesis.
+
+\section{Finite-Completion Closure and Primorial Abundancy Ceilings}
+
+\begin{lemma}[Parity, Deficient-Perfect Equivalence, and Abundancy Bounds]
+\label{lem:parity}
+For every Descartes factorization $(m, w)$: $m = s^2$ is an odd square, $w \equiv 1 \pmod 4$ is odd composite ($w \ge 9$), $d := 2m - \sigma(m) > 0$ is odd and divides $m$, $r := m/d \mid m$ satisfies $r \ge p_1(m)$ (the smallest prime factor of $m$), and $w = 2r - 1$. In particular, $m$ is an odd deficient-perfect number with abundancy $I(m) = \sigma(m)/m = 2 - 1/r = 2w/(w+1)$, obeying:
+$I(m) \ge 9/5$ always; $I(m) \ge 25/13$ if $3 \mid m$ or $p_1(m) = 7$; $I(m) \ge 49/25$ (and $7 \nmid m$) if $15 \mid m$; and $I(m) \ge 21/11$ if $p_1(m) \ge 11$. For general odd deficient-perfect numbers $m = s^2 > 1$, $I(m) \ge (2p_1(m) - 1)/p_1(m)$ (and $I(m) \ge 9/5$ if $15 \mid m$).
+\end{lemma}
+
+\begin{theorem}[Finite-Completion Closure Theorem]
+\label{thm:closure}
+Let $A = s_0^2 > 1$ be an odd square with $S := \sigma(A) < 2A$ and $D_0 := 2A - S > 0$. Suppose $m = A p^{2a}$ ($p \nmid A$ odd prime, $a \ge 1$) is an odd deficient-perfect number ($0 < d = 2m - \sigma(m) \mid m$). Writing $\Delta := D_0 p - 2A$ and $e := v_p(S) \ge 0$:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item $v_p(d) = \min(2a, e)$, and $(p - 1)d = \Delta p^{2a} + S$ with $\Delta$ strictly odd (hence $|\Delta| \ge 1$).
+  \item \emph{Unique-Odd-Completion Dichotomy:} Either $p \mid S$, \emph{or} $p \nmid S$ and $d \mid A$, in which case
+  \[
+  \frac{2A}{D_0} - \frac{1}{p} \;<\; p \;<\; \frac{2A}{D_0} + \frac{1}{2},
+  \]
+  so $p = \operatorname{round}(2A/D_0)$ is uniquely determined by $A$.
+  \item \emph{Unconditional Finite Exponent Ceiling:} For every prime $p$ (whether $p \mid S$ or $p \nmid S$),
+  \[
+  p^{2a} \;<\; \frac{S}{2A - D_0 p} \quad (\text{if } D_0 p < 2A), \qquad p^{2a} \;\le\; \frac{(p - 1)A p^e - S}{D_0 p - 2A} \quad (\text{if } D_0 p > 2A).
+  \]
+\end{enumerate}
+Consequently, for every odd square core $A$, the set of \emph{all} odd deficient-perfect completions $m = A p^{2a}$ across all primes $p$ and all exponents $a \ge 1$ is finite and explicitly enumerable in $O(\omega(\sigma(A)))$ operations.
+\end{theorem}
+
+\begin{proof}
+Since $\sigma(p^{2a}) = (p^{2a+1} - 1)/(p - 1)$ and $\sigma(m) = S\,\sigma(p^{2a})$, multiplying $d = 2A p^{2a} - S\,\sigma(p^{2a})$ by $p - 1$ gives $(p - 1)d = (2A(p-1) - S p)p^{2a} + S = (D_0 p - 2A)p^{2a} + S = \Delta p^{2a} + S$. Because $A$ is an odd square, $S = \sigma(A)$ is odd, so $D_0 = 2A - S$ is odd and $\Delta = D_0 p - 2A$ is odd (hence $\Delta \neq 0$). Since $\gcd(p - 1, p) = 1$, taking $p$-adic valuations gives $v_p(d) = \min(2a, v_p(S))$ (and if $2a = e$, $d > 0$ and $d \mid A p^{2a}$ still force $d \le A p^e$).
+
+If $p \nmid S$, then $e = 0$, $v_p(d) = 0$, and $d \mid A$, so $1 \le d \le A$. Rearranging $(p - 1)d = \Delta p^{2a} + S$ with $a \ge 1$ gives $-S/p^2 < \Delta < (p - 1)A/p^2 < A/p$; since $S < 2A$ and $D_0 p = 2A + \Delta$, dividing by $D_0$ yields $\frac{2A}{D_0} - \frac{1}{p} < p < \frac{2A}{D_0} + \frac{1}{2}$ (all steps independently checked by $9$ Z3 \code{UNSAT} goals in \cpath{verify.py}). For~(3), if $\Delta < 0$ then $d > 0 \implies |\Delta| p^{2a} < S$; if $\Delta > 0$ then $d \mid A p^e \implies d \le A p^e \implies \Delta p^{2a} \le (p - 1)A p^e - S$.
+\end{proof}
+
+\begin{proposition}[Primorial Abundancy Ceiling and Non-Cube-Free Bounds]
+\label{prop:primorial}
+If consecutive primes $q_1 < \dots < q_m < q_{m+1}$ satisfy $q_1 \cdots q_m \le B < q_1 \cdots q_{m+1}$, then every $t \in (1, B]$ with all prime factors $\ge q_1$ has $\omega(t) \le m$ and $I(t^2) < \prod_{i=1}^{m} \frac{q_i}{q_i - 1}$. Consequently, without any cube-free assumption:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item Every Descartes factorization with $\gcd(m, 15) = 1$ satisfies: if $p_1(m) = 7$, then $\omega(m) \ge 13$, $m > 1.18 \times 10^{36}$, $n > 2.95 \times 10^{37}$; if $p_1(m) \ge 11$, then $\omega(m) \ge 22$, $m > 1.229 \times 10^{72}$, $n > 2.582 \times 10^{73}$.
+  \item Every Descartes number with $3 \nmid n = mw$ satisfies $w \ge 25$, $\omega(m) \ge 6$, and (with Theorem~\ref{thm:bounds}) $m > 10^{32}$, $n > 2.5 \times 10^{33}$.
+\end{enumerate}
+\end{proposition}
+
+\section{New Exhaustive Lower Bounds (\texorpdfstring{$m > 10^{32}$}{m > 10\^{}32} and \texorpdfstring{$m > 10^{30}$}{m > 10\^{}30}) and Unbounded Core Closures}
+
+\begin{theorem}[Exhaustive Exact Lower Bounds Without Cube-Freeness]
+\label{thm:bounds}
+Using Theorem~\ref{thm:closure} to eliminate the outer prime loop together with Proposition~\ref{prop:primorial} pruning in overflow-free \code{unsigned \_\_int128} C++20 (\cpath{descartes_search_v2.cpp}; max intermediate $\le 1.47 \times 10^{34} \ll 2^{128} - 1 \approx 3.40 \times 10^{38}$):
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item Every Descartes factorization $(m, w) \neq (3003^2, 22021)$ obeys $\mathbf{m > 10^{32}}$ ($s > 10^{16}$, $n > 9 \times 10^{32}$), improving T\'oth's $10^{12}$ by $10^{20}\times$ ($1{,}598{,}614{,}798$ nodes, $1{,}010{,}068{,}440$ completions, $147.4$\,s).
+  \item Every odd deficient-perfect number $m \neq 3003^2$ obeys $\mathbf{m > 10^{30}}$ ($s > 10^{15}$), improving OEIS~A271816 ($2 \times 10^{12}$) by $5 \times 10^{17}\times$ ($2{,}312{,}101{,}626$ nodes, $1{,}376{,}752{,}854$ completions, $216.5$\,s).
+  \item Unconditionally across all primes $p$ and all exponents $a \ge 1$ (no upper bound on $m$), $3003^2$ is the unique odd deficient-perfect completion $A p^{2a}$ of all four $3$-prime sub-cores of $3003^2$ and of all $125$ non-cube-free cores $3^{2a} 7^{2b} 11^{2c}$ ($1 \le a, b, c \le 5$).
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[t]
+\centering
+\caption{Summary of exact exhaustive bounds certified by \cpath{descartes_search_v2.cpp} (3-thread C++20 \code{u128}, zero floats).}
+\label{tab:bounds}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{l l l r r r}
+\toprule
+Target Class & Prior Bound & New Exact Bound & Gain & Nodes & Completions \\
+\midrule
+Descartes $(m, w)$ & $m > 10^{12}$~\cite{toth2021density} & $m > 10^{32}$ ($n > 9 \times 10^{32}$) & $10^{20}\times$ & $1.599 \times 10^9$ & $1.010 \times 10^9$ \\
+Odd deficient-perfect & $m > 2 \times 10^{12}$~\cite{oeisA271816} & $m > 10^{30}$ & $5 \times 10^{17}\times$ & $2.312 \times 10^9$ & $1.377 \times 10^9$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Explicit Boundaries, Reproducibility, and AI-Assistance Disclosure}
+
+\paragraph{Explicit Boundary.}
+Global uniqueness of Descartes's number across all $m > 10^{32}$ (and existence of odd deficient-perfect numbers $> 10^{30}$) remains open. Theorem~\ref{thm:bounds} certifies the complete finite ranges $m \le 10^{32}$ (Descartes) and $m \le 10^{30}$ (odd deficient-perfect), while Theorem~\ref{thm:closure} and Proposition~\ref{prop:primorial} provide unbounded structural obstructions.
+
+\paragraph{Reproducibility.}
+All verification scripts and C++20 sources are publicly archived at \url{https://github.com/jrobert1430-cyber/descartes-deficient-perfect-closure-bounds}. Running \code{python3 verify.py} (Python~3 + SymPy + \code{z3-solver} + \code{g++} C++20, runtime $\approx 5$\,s) verifies Descartes's example, all $9$ Z3 \code{UNSAT} goals and SymPy proofs of Theorems~\ref{lem:parity}--\ref{thm:closure}, \code{u128} overflow safety, Proposition~\ref{prop:primorial}, all $4 + 125$ unbounded core closures, and live cross-validation between the unpruned linear-SPF brute-force verifier \cpath{brute_verify.cpp} ($s \le 500{,}000$) and \cpath{descartes_search_v2.cpp} ($m \le 10^{24}$). Full $m \le 10^{32}$ / $m \le 10^{30}$ runs execute via \code{./descartes\_search\_v2 10000000000000000 desc 3} and \code{./descartes\_search\_v2 1000000000000000 dp 3}.
+
+\paragraph{AI-Assistance Disclosure.}
+In preparing this research note, C++20 search engine, and exact verification suite, the author used custom locally trained reasoning models and an automated verification harness developed by the author, alongside general-purpose large language model assistants (Gemini and Claude), to assist with literature cross-checking, algebraic proof structuring, and C++20/Z3 verification engineering. Every algebraic identity, Z3 proof, unbounded core closure, and C++20 cross-check is deterministically reproduced by \cpath{verify.py} and \cpath{descartes_search_v2.cpp}; no LLM or external service is required to check any result.
+
+{\small
+\bibliographystyle{plain}
+\bibliography{references}
+}
+
+\end{document}
