@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Descartes &amp; Odd Deficient-Perfect Closure Bounds (m &gt; 10³², m &gt; 10³⁰)</title>
+  <meta name="description" content="Exact Finite-Completion Closure Theorem (9 Z3 UNSAT + SymPy proofs) and overflow-free C++20 lower bounds m > 10^32 for Descartes numbers and m > 10^30 for odd deficient-perfect numbers.">
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --border: #1e293b;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --danger: #f87171;
+      --ok: #4ade80;
+      --purple: #a78bfa;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      line-height: 1.65;
+    }
+    main {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 40px 20px 80px;
+    }
+    .eyebrow {
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    h1 {
+      font-size: clamp(1.5rem, 3.3vw, 2.15rem);
+      line-height: 1.22;
+      margin: 0 0 14px;
+      color: #f8fafc;
+    }
+    h2 {
+      font-size: 1.25rem;
+      margin: 36px 0 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+      color: #f8fafc;
+    }
+    p, li { color: var(--text); }
+    .lead {
+      font-size: 1.05rem;
+      color: #cbd5e1;
+      margin-bottom: 20px;
+    }
+    .callout {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 18px 20px;
+      margin: 22px 0;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 12px;
+      margin: 22px 0;
+    }
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .stat .k { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .stat .v { font-size: 1.45rem; font-weight: 700; margin-top: 4px; color: #f8fafc; }
+    .stat .v.accent { color: var(--accent); }
+    .stat .v.good { color: var(--ok); }
+    .stat .v.purple { color: var(--purple); }
+    .stat .s { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+    figure {
+      margin: 26px 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    figure img { width: 100%; height: auto; display: block; border-radius: 8px; }
+    figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 10px; padding: 0 4px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0 24px;
+      font-size: 0.92rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    th { background: #172033; color: #cbd5e1; font-weight: 600; }
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+    tr:last-child td { border-bottom: none; }
+    .pill-good { color: var(--ok); font-weight: 600; }
+    .pill-accent { color: var(--accent); font-weight: 600; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88em;
+      background: #1e293b;
+      padding: 2px 6px;
+      border-radius: 5px;
+      color: #e2e8f0;
+    }
+    pre {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      overflow-x: auto;
+    }
+    pre code { background: none; padding: 0; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .links { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 24px; }
+    .btn {
+      display: inline-block;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #334155;
+    }
+    .btn:hover { background: #263449; text-decoration: none; }
+    footer {
+      margin-top: 48px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+<main>
+  <div class="eyebrow">Exact Number Theory Certification · math.NT</div>
+  <h1>Finite-Completion Closure Theorem &amp; Lower Bounds for Descartes (<code>m &gt; 10³²</code>) and Odd Deficient-Perfect Numbers (<code>m &gt; 10³⁰</code>)</h1>
+  <p class="lead">Eliminating the outer prime loop via an exact algebraic closure theorem pushes exhaustive lower bounds 18–20 orders of magnitude past prior records — with zero floating-point trust and no cube-free assumption.</p>
+
+  <div class="links">
+    <a class="btn" href="https://github.com/jrobert1430-cyber/descartes-deficient-perfect-closure-bounds">GitHub Repository</a>
+    <a class="btn" href="https://github.com/jrobert1430-cyber/descartes-deficient-perfect-closure-bounds/blob/main/paper/main.pdf">Manuscript (PDF)</a>
+    <a class="btn" href="https://github.com/jrobert1430-cyber/descartes-deficient-perfect-closure-bounds/blob/main/verify.py">verify.py</a>
+    <a class="btn" href="https://github.com/jrobert1430-cyber/descartes-deficient-perfect-closure-bounds/blob/main/descartes_search_v2.cpp">descartes_search_v2.cpp</a>
+  </div>
+
+  <div class="callout">
+    <strong>Plain-English Bottom Line:</strong> Every Descartes factorization <code>n = m·w</code> corresponds to an odd deficient-perfect square <code>m = s²</code> with <code>d = 2m − σ(m) | m</code> and composite <code>w = 2(m/d) − 1</code>. Proving that the largest prime factor <code>p</code> of <code>m = A·p^(2a)</code> must either divide <code>σ(A)</code> or equal <code>round(2A / (2A − σ(A)))</code> cuts search complexity to <code>O(m⁰·³⁵)</code>. Overflow-free <code>unsigned __int128</code> C++20 certification proves <code>3003² = 9,018,009</code> is the sole example below <code>10³²</code> (Descartes) and <code>10³⁰</code> (odd deficient-perfect).
+  </div>
+
+  <div class="stats">
+    <div class="stat">
+      <div class="k">Descartes Lower Bound</div>
+      <div class="v accent">m &gt; 10³²</div>
+      <div class="s">n &gt; 9×10³² · 10²⁰× over Tóth (2021)</div>
+    </div>
+    <div class="stat">
+      <div class="k">Odd Deficient-Perfect</div>
+      <div class="v good">m &gt; 10³⁰</div>
+      <div class="s">5×10¹⁷× over OEIS A271816</div>
+    </div>
+    <div class="stat">
+      <div class="k">Formal &amp; Symbolic Proofs</div>
+      <div class="v purple">9 / 9 UNSAT</div>
+      <div class="s">Z3 + SymPy + 4+125 unbounded cores</div>
+    </div>
+    <div class="stat">
+      <div class="k">Unconditional (105 ∤ m)</div>
+      <div class="v">m &gt; 1.229×10⁷²</div>
+      <div class="s">ω(m) ≥ 22 · n &gt; 2.582×10⁷³</div>
+    </div>
+  </div>
+
+  <figure>
+    <img src="overview.svg" alt="Log10 magnitude lower bounds and Finite-Completion Closure verification stack">
+    <figcaption><strong>Left:</strong> Log₁₀ magnitude comparison against Tóth (2021) and OEIS A271816, alongside unconditional non-cube-free bounds for <code>gcd(m, 15) = 1</code> and <code>gcd(m, 105) = 1</code>. <strong>Right:</strong> Three-layer deterministic verification pipeline combining Theorem 2 closure, SymPy + 9 Z3 UNSAT proofs, and 3-thread <code>unsigned __int128</code> C++20 certification.</figcaption>
+  </figure>
+
+  <h2>1. Finite-Completion Closure Theorem (Theorem 2)</h2>
+  <p>For any odd square core <code>A = s₀² &gt; 1</code> with <code>S = σ(A) &lt; 2A</code> and <code>D₀ = 2A − S &gt; 0</code>, any odd deficient-perfect completion <code>m = A·p^(2a)</code> (<code>p ∤ A</code>) satisfies:</p>
+  <pre><code>(p − 1)·d  =  (D₀·p − 2A)·p^(2a) + S,     Δ := D₀·p − 2A  is strictly odd (|Δ| ≥ 1)</code></pre>
+  <ul>
+    <li><strong>Unique-Odd-Completion Dichotomy:</strong> Either <code>p | σ(A)</code>, or <code>p ∤ σ(A)</code> and <code>2A/D₀ − 1/p &lt; p &lt; 2A/D₀ + 1/2</code>, uniquely forcing <code>p = round(2A / D₀)</code>.</li>
+    <li><strong>Unconditional Finite Exponent Ceiling:</strong> Both signs of <code>Δ</code> impose an explicit upper bound on <code>p^(2a)</code>, reducing the completion of any core <code>A</code> over all primes <code>p</code> and exponents <code>a ≥ 1</code> to <code>O(ω(σ(A)))</code> exact checks.</li>
+  </ul>
+
+  <h2>2. Exhaustive &amp; Unconditional Results</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Class / Regime</th>
+        <th>Prior Record</th>
+        <th>New Bound (Excl. 3003²)</th>
+        <th class="num">Search Nodes</th>
+        <th class="num">Completions</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Descartes Factorizations</strong></td>
+        <td><code>m &gt; 10¹²</code> (Tóth 2021)</td>
+        <td><code>m &gt; 10³²</code> (<code>n &gt; 9×10³²</code>)</td>
+        <td class="num">1,598,614,798</td>
+        <td class="num">1,010,068,440</td>
+        <td class="pill-accent">10²⁰× gain (147.36 s)</td>
+      </tr>
+      <tr>
+        <td><strong>Odd Deficient-Perfect</strong></td>
+        <td><code>m &gt; 2×10¹²</code> (A271816)</td>
+        <td><code>m &gt; 10³⁰</code></td>
+        <td class="num">2,312,101,626</td>
+        <td class="num">1,376,752,854</td>
+        <td class="pill-good">5×10¹⁷× gain (216.45 s)</td>
+      </tr>
+      <tr>
+        <td><code>gcd(m, 15) = 1</code> (<code>p₁ = 7</code>)</td>
+        <td>—</td>
+        <td><code>m &gt; 1.18×10³⁶</code> (<code>ω ≥ 13</code>)</td>
+        <td class="num">—</td>
+        <td class="num">—</td>
+        <td>Exact <code>Fraction</code> proof</td>
+      </tr>
+      <tr>
+        <td><code>gcd(m, 105) = 1</code> (<code>p₁ ≥ 11</code>)</td>
+        <td>—</td>
+        <td><code>m &gt; 1.229×10⁷²</code> (<code>ω ≥ 22</code>)</td>
+        <td class="num">—</td>
+        <td class="num">—</td>
+        <td>Exact <code>Fraction</code> proof</td>
+      </tr>
+      <tr>
+        <td><strong>4 Sub-cores + 125 Non-Cube-Free Cores</strong></td>
+        <td>Finite search</td>
+        <td>All <code>p</code>, all <code>a ≥ 1</code></td>
+        <td class="num">—</td>
+        <td class="num">Unbounded</td>
+        <td class="pill-good">Unique <code>3003²</code></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>3. Assumptions, Verification &amp; How to Challenge / Reproduce</h2>
+  <ul>
+    <li><strong>Zero floating-point trust:</strong> <code>verify.py</code> uses only Python <code>int</code>, <code>fractions.Fraction</code>, <code>sympy</code>, and <code>z3</code> (<code>9/9</code> exact <code>UNSAT</code> goals). C++20 uses <code>unsigned __int128</code> with proved intermediate bound <code>≤ 1.47×10³⁴ ≪ 2¹²⁸ − 1</code>.</li>
+    <li><strong>Independent cross-validation:</strong> <code>brute_verify.cpp</code> verifies every odd <code>s ≤ 500,000</code> via linear smallest-prime-factor sieve with <code>lemma_violations=0</code>, cross-checked against <code>descartes_search_v2.cpp</code> up to <code>m ≤ 10²⁴</code>.</li>
+    <li><strong>Explicit open boundary:</strong> Global uniqueness for <code>m &gt; 10³²</code> (Descartes) and odd deficient-perfect numbers <code>&gt; 10³⁰</code> remain open; see <a href="https://github.com/jrobert1430-cyber/descartes-deficient-perfect-closure-bounds/blob/main/verify/verification_receipt.json"><code>verify/verification_receipt.json</code></a>.</li>
+  </ul>
+
+  <pre><code># Fast exact verification (~5 s): SymPy, 9 Z3 UNSAT proofs, unbounded closures, C++20 cross-check (m &lt;= 10^24)
+python3 verify.py
+
+# Full C++20 world-record certificates (~147 s and ~216 s on 3 threads)
+g++ -O3 -std=c++20 -pthread descartes_search_v2.cpp -o descartes_search_v2
+./descartes_search_v2 10000000000000000 desc 3
+./descartes_search_v2 1000000000000000 dp 3</code></pre>
+
+  <footer>
+    Author: Josh Roberts · Dual License: Apache-2.0 (code) / CC-BY-4.0 (manuscript &amp; docs) ·
+    <a href="https://github.com/jrobert1430-cyber/descartes-deficient-perfect-closure-bounds">GitHub Repository</a>
+  </footer>
+</main>
+</body>
+</html>

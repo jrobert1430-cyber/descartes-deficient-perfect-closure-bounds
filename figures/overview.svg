@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" role="img" aria-label="Finite-Completion Closure Theorem and Exact Lower Bounds Overview">
+  <defs>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="960" height="400" fill="#0f172a"/>
+
+  <!-- Header -->
+  <text x="24" y="34" class="sans" font-size="18" font-weight="700" fill="#f8fafc">Finite-Completion Closure Theorem &amp; Exact Lower Bounds</text>
+  <text x="24" y="54" class="sans" font-size="11.5" fill="#94a3b8">Overflow-free C++20 (unsigned __int128) certification + 9 Z3 UNSAT &amp; SymPy proofs · No cube-free assumption</text>
+
+  <!-- Left Panel: Magnitude Lower Bounds -->
+  <rect x="24" y="70" width="464" height="310" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+  <text x="42" y="95" class="sans" font-size="13" font-weight="700" fill="#f8fafc">Magnitude Lower Bounds (log10 m scale)</text>
+  <text x="42" y="111" class="sans" font-size="10.5" fill="#94a3b8">Exact exhaustive ranges &amp; unconditional coprime obstructions (excl. 3003²)</text>
+
+  <!-- Row 1: Prior Descartes (log10 = 12) -->
+  <text x="42" y="134" class="sans" font-size="10.5" fill="#94a3b8">Prior Descartes (Tóth 2021)</text>
+  <text x="470" y="134" class="sans" font-size="10.5" font-weight="600" fill="#94a3b8" text-anchor="end">m &gt; 10¹²</text>
+  <rect x="42" y="140" width="428" height="10" rx="5" fill="#0f172a"/>
+  <rect x="42" y="140" width="68.5" height="10" rx="5" fill="#64748b"/>
+
+  <!-- Row 2: New Descartes (log10 = 32) -->
+  <text x="42" y="174" class="sans" font-size="10.5" font-weight="600" fill="#f8fafc">This Work — Descartes (m, w)</text>
+  <text x="470" y="174" class="sans" font-size="10.5" font-weight="700" fill="#38bdf8" text-anchor="end">m &gt; 10³² (n &gt; 9×10³², +10²⁰×)</text>
+  <rect x="42" y="180" width="428" height="10" rx="5" fill="#0f172a"/>
+  <rect x="42" y="180" width="182.6" height="10" rx="5" fill="#38bdf8"/>
+
+  <!-- Row 3: Prior Odd DP (log10 = 12.30) -->
+  <text x="42" y="214" class="sans" font-size="10.5" fill="#94a3b8">Prior Odd DP (OEIS A271816)</text>
+  <text x="470" y="214" class="sans" font-size="10.5" font-weight="600" fill="#94a3b8" text-anchor="end">m &gt; 2×10¹²</text>
+  <rect x="42" y="220" width="428" height="10" rx="5" fill="#0f172a"/>
+  <rect x="42" y="220" width="70.2" height="10" rx="5" fill="#64748b"/>
+
+  <!-- Row 4: New Odd DP (log10 = 30) -->
+  <text x="42" y="254" class="sans" font-size="10.5" font-weight="600" fill="#f8fafc">This Work — Odd Deficient-Perfect</text>
+  <text x="470" y="254" class="sans" font-size="10.5" font-weight="700" fill="#4ade80" text-anchor="end">m &gt; 10³⁰ (+5×10¹⁷×)</text>
+  <rect x="42" y="260" width="428" height="10" rx="5" fill="#0f172a"/>
+  <rect x="42" y="260" width="171.2" height="10" rx="5" fill="#4ade80"/>
+
+  <!-- Row 5: Unconditional gcd(m, 15) = 1 (log10 = 36.07) -->
+  <text x="42" y="294" class="sans" font-size="10.5" font-weight="600" fill="#cbd5e1">Unconditional: gcd(m, 15) = 1</text>
+  <text x="470" y="294" class="sans" font-size="10.5" font-weight="700" fill="#a78bfa" text-anchor="end">m &gt; 1.18×10³⁶ (ω ≥ 13)</text>
+  <rect x="42" y="300" width="428" height="10" rx="5" fill="#0f172a"/>
+  <rect x="42" y="300" width="205.8" height="10" rx="5" fill="#a78bfa"/>
+
+  <!-- Row 6: Unconditional gcd(m, 105) = 1 (log10 = 72.09) -->
+  <text x="42" y="334" class="sans" font-size="10.5" font-weight="600" fill="#cbd5e1">Unconditional: gcd(m, 105) = 1</text>
+  <text x="470" y="334" class="sans" font-size="10.5" font-weight="700" fill="#f87171" text-anchor="end">m &gt; 1.229×10⁷² (ω ≥ 22)</text>
+  <rect x="42" y="340" width="428" height="10" rx="5" fill="#0f172a"/>
+  <rect x="42" y="340" width="411.4" height="10" rx="5" fill="#f87171"/>
+
+  <!-- Axis ticks -->
+  <line x1="42" y1="358" x2="470" y2="358" stroke="#334155" stroke-width="1"/>
+  <text x="42" y="371" class="sans" font-size="9.5" fill="#64748b">10⁰</text>
+  <text x="156" y="371" class="sans" font-size="9.5" fill="#64748b" text-anchor="middle">10²⁰</text>
+  <text x="270" y="371" class="sans" font-size="9.5" fill="#64748b" text-anchor="middle">10⁴⁰</text>
+  <text x="384" y="371" class="sans" font-size="9.5" fill="#64748b" text-anchor="middle">10⁶⁰</text>
+  <text x="470" y="371" class="sans" font-size="9.5" fill="#64748b" text-anchor="end">10⁷⁵</text>
+
+  <!-- Right Panel: Closure Mechanism & Proof Stack -->
+  <rect x="504" y="70" width="432" height="310" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+  <text x="522" y="95" class="sans" font-size="13" font-weight="700" fill="#f8fafc">Closure Architecture &amp; Verification Stack</text>
+
+  <!-- Stage 1 -->
+  <rect x="522" y="112" width="396" height="74" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="1.2"/>
+  <text x="536" y="131" class="sans" font-size="11.5" font-weight="700" fill="#38bdf8">1. Finite-Completion Closure (Theorem 2)</text>
+  <text x="536" y="149" class="mono" font-size="10.2" fill="#e2e8f0">m = A·p^(2a),  D₀ = 2A - σ(A) &gt; 0,  Δ = D₀·p - 2A</text>
+  <text x="536" y="167" class="sans" font-size="10.5" fill="#94a3b8">p | σ(A) or p = round(2A/D₀) with finite a-cap → O(m⁰·³⁵)</text>
+
+  <line x1="720" y1="186" x2="720" y2="198" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Stage 2 -->
+  <rect x="522" y="202" width="396" height="74" rx="8" fill="#0f172a" stroke="#a78bfa" stroke-width="1.2"/>
+  <text x="536" y="221" class="sans" font-size="11.5" font-weight="700" fill="#a78bfa">2. Formal &amp; Symbolic Proofs (verify.py)</text>
+  <text x="536" y="239" class="sans" font-size="10.5" fill="#e2e8f0">SymPy exact identity + 9/9 Z3 UNSAT goals + u128 ≤ 1.47×10³⁴</text>
+  <text x="536" y="257" class="sans" font-size="10.5" fill="#94a3b8">4 Descartes sub-cores + 125 non-cube-free cores: unique 3003²</text>
+
+  <line x1="720" y1="276" x2="720" y2="288" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Stage 3 -->
+  <rect x="522" y="292" width="396" height="74" rx="8" fill="#0f172a" stroke="#4ade80" stroke-width="1.2"/>
+  <text x="536" y="311" class="sans" font-size="11.5" font-weight="700" fill="#4ade80">3. Overflow-Free C++20 Search (descartes_search_v2)</text>
+  <text x="536" y="329" class="sans" font-size="10.5" fill="#e2e8f0">Descartes m ≤ 10³²: 1,598,614,798 nodes · 1.010B compl. (147.4 s)</text>
+  <text x="536" y="347" class="sans" font-size="10.5" fill="#94a3b8">Odd DP m ≤ 10³⁰: 2,312,101,626 nodes · 1.377B compl. (216.5 s)</text>
+</svg>
